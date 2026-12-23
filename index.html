@@ -41,6 +41,11 @@ details p { margin: 8px 0 4px;}
 .history li { margin-bottom: 4px;}
 footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid #dde5dc; font-size: 14px; color: #6b7a70;}
 a { color: var(--green);}
+.freebie { background: var(--soft); border: 1px solid #cfe3d2; border-radius: 16px; padding: 20px 24px; margin-top: 28px;}
+.freebie h2 { margin-top: 4px; border-left: none; padding-left: 0;}
+.btn-primary { display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-weight: bold; padding: 12px 26px; border-radius: 999px; margin: 8px 0 4px;}
+.status { display: inline-block; background: #fff8ec; border: 1px solid #f0dcb4; border-radius: 999px; padding: 2px 14px; font-size: 14px; font-weight: bold;}
+
 </style>
 </head>
 <body>
@@ -54,6 +59,16 @@ a { color: var(--green);}
 見た目はまだ使えるのに、じつは交換時期が過ぎているもの、家にありませんか？</p>
 <p>カエネバは、そんな消耗品の交換タイミングを管理して、ちょうどいい頃にやさしく知らせるアプリです。マスコットのカエル「ネバくん」が見守ります。</p>
 </div>
+
+
+<section class="freebie" id="freebie">
+<p><span class="status">現在モニター募集中・正式リリース準備中</span></p>
+<h2>まずは無料診断で、家の「替え時」を洗い出す</h2>
+<p>「思い出せない＝替えどき」診断シート（PDF・A4 1枚）を無料で配布しています。歯ブラシ、浄水フィルター、防虫剤など短周期の消耗品9品目を、部屋ごとに回って「思い出せる／あいまい／思い出せない」の3段階で判定し、スコアと「今日やること」まで決められるシートです。下の交換目安一覧が「目安を知る」ための表なのに対して、こちらは自分の家の状態をチェックするためのものです。登録不要で、そのままダウンロードできます。冷蔵庫などに貼ってお使いください。</p>
+<p><a class="btn-primary" id="dl-link" href="https://kaeneva-proxy.tetodoki.workers.dev/dl?c=direct">診断シートをダウンロード（無料・PDF）</a></p>
+<p class="note">※交換目安はメーカー案内に基づく一般的な目安で、製品・使用量により変わります。お使いの製品の表示・取扱説明を優先してください。</p>
+<p>印の付いた消耗品は、カエネバに登録すると次回から通知で受け取れます。登録10件まで無料、買い切り500円で無制限です（サブスクリプションではありません）。現在は正式リリース準備中で、iOS版の<a href="#monitor">モニターテスト</a>を実施しています。</p>
+</section>
 
 <h2>画面イメージ</h2>
 <div class="shots">
@@ -104,10 +119,10 @@ a { color: var(--green);}
 <tr><td>日焼け止め（開封後）</td><td class="cycle">約1年</td><td>開封後は翌シーズンまでの使用が目安です</td></tr>
 </table>
 
-<h2>モニターテスト実施中</h2>
+<h2 id="monitor">モニターテスト実施中</h2>
 <div class="monitor">
 <p>リリース前に、実際に使ってみて感想を聞かせてくださるモニターさんを募集しています。iPhoneにテスト版（Apple公式のTestFlight経由）を入れて、ふだんの生活の中で1〜2週間ほど使ってみてください。参加は無料で、いつでもやめられます。</p>
-<p><a class="btn" href="https://testflight.apple.com/join/8d9hfvuM">モニターテストに参加する</a></p>
+<p><a class="btn" id="monitor-link" href="https://kaeneva-proxy.tetodoki.workers.dev/monitor?c=direct">モニターテストに参加する</a></p>
 <p class="note">※TestFlightアプリ（無料）のインストールが必要です。テスト版のため、まれに不安定な動作やデータ消失の可能性があります。</p>
 </div>
 
@@ -151,6 +166,7 @@ a { color: var(--green);}
 
 <h2>更新履歴</h2>
 <ul class="history">
+<li>2026-12-24：無料診断シートの配布を開始</li>
 <li>2026-12-23：サイトを更新（画面イメージ、交換目安、FAQ、モニターテスト案内を追加）</li>
 <li>2026-12-02：モニターテスト（TestFlight外部テスト）を開始</li>
 <li>2026-11-22：サイト公開</li>
@@ -160,8 +176,25 @@ a { color: var(--green);}
 <p>運営：てとどき（個人事業）<br>
 お問い合わせ：tetodokiinfo@gmail.com</p>
 <p><a href="privacy.html">プライバシーポリシー</a></p>
-<p>最終更新日：2026年12月23日</p>
+<p>最終更新日：2026年12月24日</p>
 </footer>
 </div>
+<!-- 計測: measurement.md オプションB（Worker集計リダイレクト）。保存するのはキャンペーン名×日付の合計回数のみ。 -->
+<script>
+// 広告流入の utm_campaign を、ダウンロード／モニター遷移リンクの
+// キャンペーンパラメータ（c）へ引き継ぐ。外部送信は行わない。
+// パラメータが無い通常アクセスでは c=direct のまま。
+(function () {
+  var campaign = new URLSearchParams(location.search).get("utm_campaign");
+  if (!campaign) return;
+  ["dl-link", "monitor-link"].forEach(function (id) {
+    var link = document.getElementById(id);
+    if (!link) return;
+    var url = new URL(link.href);
+    url.searchParams.set("c", campaign);
+    link.href = url.toString();
+  });
+})();
+</script>
 </body>
 </html>
