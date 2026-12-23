@@ -5,24 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>カエネバ | 消耗品の交換リマインダー</title>
 <meta name="description" content="歯ブラシ、浄水フィルター、防虫剤。見た目は使えるのに、交換時期が来ているもの。カエネバは消耗品の交換タイミングをやさしく知らせるアプリです。">
+<meta property="og:title" content="カエネバ | 消耗品の交換リマインダー">
+<meta property="og:description" content="「替える」を、忘れない。消耗品の交換タイミングをそっと知らせるアプリ「カエネバ」の公式サイトです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tetodoki.github.io/kaeneva/">
+<meta property="og:image" content="https://tetodoki.github.io/kaeneva/icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
 :root { --green: #5da86a; --ink: #33413a; --soft: #f2f7f1;}
 * { box-sizing: border-box;}
 body { margin: 0; font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; color: var(--ink); background: #fff; line-height: 1.8;}
 .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px;}
-.frog { font-size: 64px; text-align: center;}
-h1 { text-align: center; font-size: 40px; margin: 8px 0 4px; letter-spacing:.08em;}
+.icon { display: block; width: 112px; height: 112px; margin: 0 auto; border-radius: 24px;}
+h1 { text-align: center; font-size: 40px; margin: 12px 0 4px; letter-spacing:.08em;}
 .tagline { text-align: center; font-size: 18px; color: var(--green); font-weight: bold; margin: 0 0 32px;}
 .lead { background: var(--soft); border-radius: 16px; padding: 24px;}
-h2 { font-size: 20px; margin: 40px 0 12px; border-left: 6px solid var(--green); padding-left: 10px;}
-ul { padding-left: 20px;}
+h2 { font-size: 20px; margin: 44px 0 12px; border-left: 6px solid var(--green); padding-left: 10px;}
+h3 { font-size: 16px; margin: 24px 0 6px;}
+ul, ol { padding-left: 22px;}
+.shots { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 16px 0 4px;}
+.shots figure { margin: 0; width: 240px; max-width: 44vw;}
+.shots img { width: 100%; border: 1px solid #dde5dc; border-radius: 18px;}
+.shots figcaption { font-size: 13px; color: #6b7a70; text-align: center; margin-top: 6px;}
+table { width: 100%; border-collapse: collapse; font-size: 15px;}
+th, td { border-bottom: 1px solid #e3ebe2; padding: 8px 10px; text-align: left;}
+th { background: var(--soft);}
+td.cycle { white-space: nowrap; font-weight: bold; color: var(--green);}
+.note { font-size: 13px; color: #6b7a70;}
+.monitor { background: #fff8ec; border: 1px solid #f0dcb4; border-radius: 16px; padding: 20px 24px;}
+.monitor a.btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-weight: bold; padding: 10px 22px; border-radius: 999px; margin-top: 8px;}
+details { border-bottom: 1px solid #e3ebe2; padding: 10px 2px;}
+summary { cursor: pointer; font-weight: bold;}
+details p { margin: 8px 0 4px;}
+.history { font-size: 14px;}
+.history li { margin-bottom: 4px;}
 footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid #dde5dc; font-size: 14px; color: #6b7a70;}
 a { color: var(--green);}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="frog">🐸</div>
+<img class="icon" src="icon.png" alt="カエネバのアプリアイコン（カエルのネバくん）">
 <h1>カエネバ</h1>
 <p class="tagline">「替える」を、忘れない。</p>
 
@@ -32,25 +55,111 @@ a { color: var(--green);}
 <p>カエネバは、そんな消耗品の交換タイミングを管理して、ちょうどいい頃にやさしく知らせるアプリです。マスコットのカエル「ネバくん」が見守ります。</p>
 </div>
 
+<h2>画面イメージ</h2>
+<div class="shots">
+<figure>
+<img src="screen-home.png" alt="カエネバのホーム画面。登録した消耗品が残り日数順に並び、期限切れ・あと7日以内・まだ余裕ありに分かれて表示される">
+<figcaption>一覧画面：残り日数順にひと目で</figcaption>
+</figure>
+<figure>
+<img src="screen-register.png" alt="カエネバの登録画面。バーコード読み取りボタンとカテゴリ選択が並ぶ">
+<figcaption>登録画面：バーコードかカテゴリでかんたんに</figcaption>
+</figure>
+</div>
+<p class="note">※開発中の画面です。実際の表示は変更になる場合があります。</p>
+
 <h2>できること</h2>
 <ul>
 <li><strong>バーコードでかんたん登録</strong>：JANコードを読み取るだけ。カテゴリのテンプレートからも登録できます</li>
 <li><strong>やさしい通知</strong>：交換目安の7日前・当日・3日後に、責めない言葉でそっとお知らせ</li>
 <li><strong>一覧でひと目</strong>：残り日数順に並び、色とバーで状態がすぐ分かります</li>
-<li><strong>価格比較</strong>：買い替え時に、Yahoo!ショッピングなどの価格を比べて選べます</li>
+<li><strong>価格比較</strong>：買い替え時に、Yahoo!ショッピングなどの価格を比べて選べます（価格比較のリンクにはPR表記つきのアフィリエイトリンクを含みます）</li>
 <li><strong>交換はワンタップ</strong>：履歴も自動で残ります</li>
 </ul>
 
+<h2>使い方</h2>
+<ol>
+<li><strong>登録する</strong>：新しい消耗品を使い始めたら、バーコードを読み取るか、カテゴリを選んで登録します。使い始め日と交換周期はあとから調整できます。</li>
+<li><strong>そっと知らせる</strong>：交換目安が近づくと、7日前・当日・3日後に通知します。過ぎてしまっても責めません。気づいたときに替えれば大丈夫です。</li>
+<li><strong>比べて買う</strong>：買い替えのタイミングで、価格比較からお店を選べます。</li>
+<li><strong>交換を記録する</strong>：替えたらワンタップ。次の周期が自動で始まり、履歴も残ります。</li>
+</ol>
+
+<h2>消耗品の交換目安</h2>
+<p>見た目では分かりにくい消耗品の、一般的な交換目安です。カエネバのカテゴリテンプレートにも、この目安が初期値として入っています（商品ごとに異なるため、必ずメーカーの案内もご確認ください）。</p>
+<table>
+<tr><th>消耗品</th><th>交換目安</th><th>ひとこと</th></tr>
+<tr><td>歯ブラシ</td><td class="cycle">約1か月</td><td>毛先が開く前に。見た目がきれいでも交換推奨です</td></tr>
+<tr><td>電動歯ブラシの替えブラシ</td><td class="cycle">約3か月</td><td>メーカー推奨はおおむね3か月ごと</td></tr>
+<tr><td>カミソリ替刃</td><td class="cycle">約2週間</td><td>切れ味と肌への負担で判断を</td></tr>
+<tr><td>浄水器フィルター</td><td class="cycle">約4か月</td><td>機種により2〜12か月と幅があります</td></tr>
+<tr><td>浄水ポット用カートリッジ</td><td class="cycle">約2か月</td><td>ろ過能力は見た目では分かりません</td></tr>
+<tr><td>シャワーヘッド浄水カートリッジ</td><td class="cycle">約2か月</td><td>塩素除去の効果が切れても水は出続けます</td></tr>
+<tr><td>防虫剤（クローゼット）</td><td class="cycle">約6か月</td><td>効果が切れた頃に衣替え、という組み合わせも</td></tr>
+<tr><td>ゴキブリ対策（置き型）</td><td class="cycle">約6か月</td><td>置いたまま忘れがちな代表格です</td></tr>
+<tr><td>消臭剤・除湿剤</td><td class="cycle">約2か月</td><td>中身が残っていても効果は落ちます</td></tr>
+<tr><td>空気清浄機フィルター</td><td class="cycle">約1年</td><td>集じん・脱臭で周期が異なる機種もあります</td></tr>
+<tr><td>加湿器フィルター</td><td class="cycle">約6か月</td><td>カビ・においの原因になる前に</td></tr>
+<tr><td>食器用スポンジ</td><td class="cycle">約1か月</td><td>雑菌が増えやすいので早めの交換を</td></tr>
+<tr><td>日焼け止め（開封後）</td><td class="cycle">約1年</td><td>開封後は翌シーズンまでの使用が目安です</td></tr>
+</table>
+
+<h2>モニターテスト実施中</h2>
+<div class="monitor">
+<p>リリース前に、実際に使ってみて感想を聞かせてくださるモニターさんを募集しています。iPhoneにテスト版（Apple公式のTestFlight経由）を入れて、ふだんの生活の中で1〜2週間ほど使ってみてください。参加は無料で、いつでもやめられます。</p>
+<p><a class="btn" href="https://testflight.apple.com/join/8d9hfvuM">モニターテストに参加する</a></p>
+<p class="note">※TestFlightアプリ（無料）のインストールが必要です。テスト版のため、まれに不安定な動作やデータ消失の可能性があります。</p>
+</div>
+
 <h2>料金</h2>
-<p>登録10件まで無料。買い切り（500円）で無制限に使えます。広告バナーはありません（価格比較にはPR表記つきのアフィリエイトリンクを含みます）。</p>
+<p>登録10件まで無料。買い切り（500円）で無制限に使えます。サブスクリプションではありません。広告バナーはありません（価格比較にはPR表記つきのアフィリエイトリンクを含みます）。</p>
 
 <h2>対応予定</h2>
-<p>iOS / Android（順次公開予定）</p>
+<p>iOS / Android（順次公開予定）。現在はiOS版のモニターテストを実施中です。</p>
+
+<h2>よくある質問</h2>
+<details>
+<summary>登録した情報はどこに保存されますか？</summary>
+<p>すべてお使いの端末内にのみ保存されます。アカウント登録は不要で、運営者のサーバーへ送信されることはありません。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+</details>
+<details>
+<summary>通知はうるさくありませんか？</summary>
+<p>交換目安の7日前・当日・3日後の最大3回だけ、責めない言葉でそっとお知らせします。通知は端末内で完結するローカル通知です。</p>
+</details>
+<details>
+<summary>バーコードで登録できない商品はどうすればいいですか？</summary>
+<p>カテゴリのテンプレートから選んで、名前と使い始め日を入れるだけでも登録できます。交換周期は自由に調整できます。</p>
+</details>
+<details>
+<summary>価格比較はどのお店が出ますか？</summary>
+<p>Yahoo!ショッピングなどの価格を表示します。リンク先は外部サイトで、購入は各お店のサイトで行っていただく形です。価格比較のリンクにはPR表記つきのアフィリエイトリンクを含みます。</p>
+</details>
+<details>
+<summary>無料でどこまで使えますか？</summary>
+<p>登録10件までは無料で、通知や価格比較も含めて使えます。11件以上登録したい場合は、買い切り500円で無制限になります。</p>
+</details>
+<details>
+<summary>機種変更したらデータはどうなりますか？</summary>
+<p>現時点では端末内保存のため、機種変更時の移行支援機能を今後のアップデートで検討しています。大切な記録の唯一の保存先にはしないでください。</p>
+</details>
+
+<h2>運営者情報</h2>
+<p>屋号：てとどき（個人事業）<br>
+事業内容：スマートフォンアプリの企画・開発・運営<br>
+お問い合わせ：tetodokiinfo@gmail.com</p>
+
+<h2>更新履歴</h2>
+<ul class="history">
+<li>2026-12-23：サイトを更新（画面イメージ、交換目安、FAQ、モニターテスト案内を追加）</li>
+<li>2026-12-02：モニターテスト（TestFlight外部テスト）を開始</li>
+<li>2026-11-22：サイト公開</li>
+</ul>
 
 <footer>
 <p>運営：てとどき（個人事業）<br>
 お問い合わせ：tetodokiinfo@gmail.com</p>
 <p><a href="privacy.html">プライバシーポリシー</a></p>
+<p>最終更新日：2026年12月23日</p>
 </footer>
 </div>
 </body>
